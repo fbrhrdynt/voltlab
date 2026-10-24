@@ -21,7 +21,7 @@ export async function GET(req:Request){try{
   await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[email]);
   const r=await client.query<User>('SELECT * FROM users WHERE google_sub=$1 OR email=$2 FOR UPDATE',[sub,email]);
   let u=r.rows.find(u=>u.google_sub===sub)||r.rows[0];
-  if(u){if(u.email!==email||u.google_sub&&u.google_sub!==sub||u.status!=='active')throw Error('Account unavailable');const update=await client.query<User>('UPDATE users SET google_sub=$1,email_verified=true WHERE id=$2 RETURNING *',[sub,u.id]);u=update.rows[0];}
+  if(u){if(u.email!==email||u.google_sub!==sub||u.status!=='active')throw Error('Account unavailable');const update=await client.query<User>('UPDATE users SET google_sub=$1,email_verified=true WHERE id=$2 RETURNING *',[sub,u.id]);u=update.rows[0];}
   else{let username=adminUsername(email)||email.split('@')[0].replace(/[^a-z0-9_]/g,'').slice(0,24)||'learner';if(!adminUsername(email)&&(reservedUsername(username)||(await client.query('SELECT id FROM users WHERE username=$1',[username])).rows.length))username='learner_'+randomUUID().slice(0,8);const created=await client.query<User>('INSERT INTO users (id,email,username,name,google_sub,email_verified) VALUES ($1,$2,$3,$4,$5,true) RETURNING *',[randomUUID(),email,username,String(p.name||username).slice(0,100),sub]);u=created.rows[0];}
   await client.query('INSERT INTO audit_events (actor_id,action,target_id) VALUES ($1,$2,$1)',[u.id,'google_login']);return u;
  });
