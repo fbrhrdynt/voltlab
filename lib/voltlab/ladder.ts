@@ -31,8 +31,8 @@ export const ProgramSchema = z.object({
 });
 export const LadderWorkspaceSchema = z.object({
   program: ProgramSchema,
-  inputs: z.record(z.object({label: z.string().max(40).optional(), kind: z.enum(['push', 'switch'])})),
-  outputs: z.record(z.object({label: z.string().max(40).optional(), color: z.string().max(20).optional()})),
+  inputs: z.record(z.string(), z.object({label: z.string().max(40).optional(), kind: z.enum(['push', 'switch'])})),
+  outputs: z.record(z.string(), z.object({label: z.string().max(40).optional(), color: z.string().max(20).optional()})),
 });
 
 export type TimerMemory = {in: boolean; since: number; armed: boolean};
