@@ -13,7 +13,7 @@ import {hashToken,randomToken} from '../server/crypto.mjs';
 const require=createRequire(import.meta.url),temp=fs.mkdtempSync(path.join(os.tmpdir(),'voltlab-api-'));
 const pg=new PGlite();globalThis.__pg=pg;globalThis.__testCookie='';
 process.env.APP_URL='https://voltlab.example.com';process.env.AUTH_SECRET=randomToken();
-const inputs=['server/auth.ts','app/api/workspace/route.ts','app/api/admin/users/route.ts','app/api/admin/audit/route.ts','lib/voltlab/model.ts','lib/voltlab/catalog.ts'];
+const inputs=['server/auth.ts','app/api/workspace/route.ts','app/api/admin/users/route.ts','app/api/admin/audit/route.ts','lib/voltlab/model.ts','lib/voltlab/catalog.ts','lib/voltlab/ladder.ts'];
 function write(file,text){const dest=path.join(temp,file);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,text)}
 for(const source of inputs){let text=ts.transpileModule(fs.readFileSync(source,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;text=text.replace(/from ['"](\.[^'"]+)['"]/g,(_,p)=>`from '${p.endsWith('.mjs')?p:p+'.mjs'}'`).replace(/from ['"]zod['"]/g,`from '${require.resolve('zod').replace(/index\.cjs$/,'index.js')}'`).replace(/from ['"]next\/server['"]/g,`from '${require.resolve('next/server')}'`).replace(/from ['"]next\/headers['"]/g,"from './cookies-test.mjs'");write(source.replace(/\.ts$/,'.mjs'),text);}
 for(const file of ['server/policy.mjs','server/crypto.mjs'])write(file,fs.readFileSync(file,'utf8'));

@@ -14,6 +14,18 @@ Canvas memiliki tiga tampilan: **Panel** menampilkan kabinet, nameplate, duct, k
 
 Lihat **UPDATE-CANVAS.md** untuk pembaruan canvas melalui PM2. Admin login dapat dibuka langsung di `/login?admin=1`; halaman login utama hanya menampilkan Google.
 
+## Fitur 2.5.0 · simulasi live
+
+- **Timer relay** (KT) dengan fungsi TON, TOF, TON-TOF dan FLASH; waktu berjalan nyata saat RUN, progres tampil di perangkat. Kontak 15–18 NO / 15–16 NC.
+- **Kontak terpisah (linked contact NO/NC)** yang mengikuti coil, timer, sensor atau tombol lewat properti *Linked to*, untuk menggambar skema IEC dengan kontak terpisah dari coil.
+- **Sensor**: proximity induktif dan photoelectric PNP 3/4-kabel (butuh suplai BN–BU), limit switch, pressure/flow/float switch, thermostat, guard door interlock, selector 3 posisi (0-I-II) dan emergency stop dua kanal. Saat RUN, perangkat dioperasikan langsung dengan klik di canvas (tombol NO/NC ditahan).
+- **Ladder**: tombol *Ladder* membuka editor ladder (kontak NO/NC/P/N, coil, set/reset, TON/TOF/TON-TOF/FLASH, counter CTU, cabang paralel, komentar rung) dengan power-flow live. Mode *standalone* memakai input/output virtual; program yang sama dapat dipasang ke **PLC** atau **logic module bergaya LOGO!** di canvas, sehingga input I dibaca dari wiring dan output Q menyalakan beban nyata.
+- **Pewarnaan kabel**: palet IEC (coklat/hitam/abu-abu L1–L3, biru muda N, hijau-kuning PE, merah/biru tua kontrol), standar **IEC 60445** atau **IEC 60204-1**, warna otomatis untuk kabel baru, tombol *Apply to all wires*. Saat RUN kabel bertegangan menyala, kabel yang dialiri arus menampilkan titik arus bergerak, dan mode *Voltage colours* mewarnai kabel menurut fase/potensial.
+- **Motor 6 terminal (Y/Δ)** dan belitan motor dihitung sebagai beban, sehingga arus pada kabel daya ikut terlihat.
+- Contoh baru: timer TON, sensor → relay, forward/reverse dengan interlock, star-delta dengan timer, dan PLC START/STOP.
+
+Model tetap edukatif dan ideal: bukan emulasi firmware PLC pabrikan dan bukan verifikasi keselamatan instalasi.
+
 ## Fitur 2.4.1
 
 - Titik sambungan kabel pada panel/fisik menempel ke baut terminal komponen; bend dan label kabel lebih terpisah.
