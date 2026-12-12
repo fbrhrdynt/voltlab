@@ -1,3 +1,4 @@
+import {schematicLayout} from './schematic';
 export type Model = 'dc'|'ac'|'three'|'switch'|'no'|'nc'|'estop'|'breaker'|'overload'|'coil'|'lamp'|'resistor'|'led'|'motor'|'terminal'|'timer'|'contact'|'sensor'|'mechswitch'|'selector3'|'plc'|'unsupported';
 export type Definition = {id:string;name:string;category:string;model:Model;prefix:string;voltage:number;terminals:string[];description:string;notes:string;mistake:string;resistance?:number;poles?:number;current?:number;dc?:boolean;defaults?:Record<string,string|number|boolean>};
 const d=(id:string,name:string,category:string,model:Model,prefix:string,voltage:number,terminals:string[],description:string,extra:Partial<Definition>={}):Definition=>({id,name,category,model,prefix,voltage,terminals,description,notes:'Hubungkan setiap kabel ke terminal yang sesuai. Periksa rating sebelum menjalankan rangkaian.',mistake:'Terminal return tidak terhubung, atau rating tegangan tidak sesuai.',...extra});
@@ -121,9 +122,11 @@ export function hardwareTerminalPosition(d:Definition,index:number){
  const rows=Math.ceil(n/2),left=index<rows,row=left?index:index-rows;
  return {x:left?23:77,y:29+row*11};
 }
+/** Art box of the equipment drawing (Physical and Panel views share it): x, width and height for a component of height `height`. */
+export const artBox=(height:number)=>({x:18,y:27,w:112,h:Math.max(height-30,76)});
 export function terminalPosition(d:Definition,index:number,view:'panel'|'physical'|'schematic'='panel',height=110){
- if(view==='schematic')return fallbackTerminalPosition(d,index);
- const art=hardwareTerminalPosition(d,index),x=view==='panel'?18:30,w=view==='panel'?112:88,h=view==='panel'?Math.max(height-30,76):height-66;
- return {x:x+art.x*w/100,y:27+art.y*h/120};
+ if(view==='schematic'){const p=schematicLayout(d).terminals[d.terminals[index]];return p?{x:p.x,y:p.y}:fallbackTerminalPosition(d,index);}
+ const art=hardwareTerminalPosition(d,index),b=artBox(height);
+ return {x:b.x+art.x*b.w/100,y:b.y+art.y*b.h/120};
 }
 export const componentHeight=(d:Definition)=>d.id==='dinrail'?64:Math.max(110,65+Math.ceil(d.terminals.length/2)*27);

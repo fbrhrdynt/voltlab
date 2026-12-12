@@ -14,6 +14,13 @@ Canvas memiliki tiga tampilan: **Panel** menampilkan kabinet, nameplate, duct, k
 
 Lihat **UPDATE-CANVAS.md** untuk pembaruan canvas melalui PM2. Admin login dapat dibuka langsung di `/login?admin=1`; halaman login utama hanya menampilkan Google.
 
+## Fitur 2.5.1 · tampilan dan gesture
+
+- **Skematik** kini murni simbol garis ala IEC tanpa kotak kartu: kontak NO/NC, tombol, MCB/fuse, coil, kontaktor (3 kontak utama + aux dengan garis mekanis putus-putus), overload, timer, sensor, PLC/logic module, motor (3 fasa, 1 fasa, Y/Δ), lampu, LED dan lainnya. Kabel menempel di ujung simbol dan keluar ke arah luar sebelum berbelok; terminal yang sudah terhubung berupa titik penuh.
+- **Fisik** tidak lagi memakai kotak: perangkat digambar langsung dan kabel menempel di kepala baut terminal, seperti tampilan Panel tanpa kabinet.
+- **Zoom**: scroll mouse atau pinch trackpad memperbesar/memperkecil di titik kursor; di layar sentuh gunakan **pinch dua jari** (dua jari juga menggeser canvas). Tombol +/− tetap ada. Rentang zoom 10%–400%.
+- **ON/OFF langsung di komponen**: saat RUN, klik saklar, MCB, selector, sensor, limit switch atau overload/E-stop pada gambarnya; tombol NO/NC ditahan (mouse atau sentuh). Bar tombol di bawah canvas dihapus. Area klik komponen kini mencakup seluruh gambar, dan Enter/Spasi bekerja pada komponen yang fokus.
+
 ## Fitur 2.5.0 · simulasi live
 
 - **Timer relay** (KT) dengan fungsi TON, TOF, TON-TOF dan FLASH; waktu berjalan nyata saat RUN, progres tampil di perangkat. Kontak 15–18 NO / 15–16 NC.
